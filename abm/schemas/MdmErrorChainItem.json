@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MdmErrorChainItem",
+  "description": "An entry in the MDM error chain returned by a device when a command fails.",
+  "x-apple-developer-api-uri": "https://developer.apple.com/documentation/applebusinessapi/mdmerrorchainitem",
+  "x-apple-developer-data-uri": "https://developer.apple.com/tutorials/data/documentation/applebusinessapi/mdmerrorchainitem.json",
+  "type": "object",
+  "required": [ "localizedDescription", "errorCode", "errorDomain" ],
+  "properties": {
+    "errorCode": {
+      "description": "The error code returned by the device.",
+      "type": "integer"
+    },
+    "errorDomain": {
+      "description": "The error domain that identifies the subsystem that generated the error.",
+      "type": "string"
+    },
+    "localizedDescription": {
+      "description": "A human-readable description of the error.",
+      "type": "string"
+    }
+  }
+}

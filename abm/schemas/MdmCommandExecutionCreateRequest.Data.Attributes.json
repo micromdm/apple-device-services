@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MdmCommandExecutionCreateRequest.Data.Attributes",
+  "x-apple-developer-api-uri": "https://developer.apple.com/documentation/applebusinessapi/mdmcommandexecutioncreaterequest/data-data.dictionary/attributes-data.dictionary",
+  "x-apple-developer-data-uri": "https://developer.apple.com/tutorials/data/documentation/applebusinessapi/mdmcommandexecutioncreaterequest/data-data.dictionary/attributes-data.dictionary.json",
+  "type": "object",
+  "required": [ "channel", "commandType", "targets" ],
+  "properties": {
+    "channel": {
+      "type": "string"
+    },
+    "commandParam": {
+      "$ref": "MdmCommandParams.json"
+    },
+    "commandType": {
+      "$ref": "MdmCommandType.json"
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "$ref": "MdmCommandTarget.json"
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Platform",
+  "description": "A string that represents the platform of a device.",
+  "x-apple-developer-api-uri": "https://developer.apple.com/documentation/applebusinessapi/platform",
+  "x-apple-developer-data-uri": "https://developer.apple.com/tutorials/data/documentation/applebusinessapi/platform.json",
+  "enum": [
+    "PLATFORM_MACOS",
+    "PLATFORM_IOS",
+    "PLATFORM_TVOS",
+    "PLATFORM_VISIONOS"
+  ]
+}

@@ -6,9 +6,23 @@
   "x-apple-developer-data-uri": "https://developer.apple.com/tutorials/data/documentation/applebusinessapi/mdmdevicedetail/attributes-data.dictionary.json",
   "type": "object",
   "properties": {
+    "availableDeviceCapacityInBytes": {
+      "description": "The available storage capacity of the device, in bytes.",
+      "x-format": "int64",
+      "type": "integer"
+    },
     "bluetoothMacAddress": {
       "description": "The Bluetooth MAC address of the device.",
       "type": "string"
+    },
+    "buildVersion": {
+      "description": "The build version of the device’s operating system.",
+      "type": "string"
+    },
+    "deviceCapacityInBytes": {
+      "description": "The total storage capacity of the device, in bytes.",
+      "x-format": "int64",
+      "type": "integer"
     },
     "deviceEraseStatus": {
       "description": "The erase status of the device.",
@@ -37,6 +51,21 @@
         "type": "string"
       }
     },
+    "installedApps": {
+      "description": "The list of apps installed on the device, up to 100 apps. The response includes this field only when you specify it in `fields[mdmDeviceDetails]`.",
+      "type": "array",
+      "items": {
+        "$ref": "InstalledApp.json"
+      }
+    },
+    "isAppleSilicon": {
+      "description": "A Boolean value indicating whether the device uses Apple silicon.",
+      "type": "boolean"
+    },
+    "isDeclarativeManagementEnabled": {
+      "description": "A Boolean value indicating whether declarative management is enabled on the device.",
+      "type": "boolean"
+    },
     "isFileVaultEnabled": {
       "description": "A Boolean value indicating whether FileVault is enabled on the device.",
       "type": "boolean"
@@ -45,8 +74,29 @@
       "description": "A Boolean value indicating whether the firewall is enabled on the device.",
       "type": "boolean"
     },
+    "isMultiUser": {
+      "description": "A Boolean value indicating whether the device is in multi-user mode.",
+      "type": "boolean"
+    },
+    "isSupervised": {
+      "description": "A Boolean value indicating whether the device is supervised.",
+      "type": "boolean"
+    },
+    "isSystemIntegrityProtectionEnabled": {
+      "description": "A Boolean value indicating whether System Integrity Protection is enabled on the device.",
+      "type": "boolean"
+    },
+    "isUserApprovedMdm": {
+      "description": "A Boolean value indicating whether the device has user-approved MDM enrollment.",
+      "type": "boolean"
+    },
     "lastCheckInDateTime": {
       "description": "The date and time the device last checked in.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "lastEnrollment": {
+      "description": "The date and time of the device’s last enrollment.",
       "type": "string",
       "format": "date-time"
     },
@@ -74,12 +124,16 @@
       "type": "string"
     },
     "storageFreeCapacity": {
-      "description": "The free storage capacity of the device, in bytes.",
+      "description": "The free storage capacity of the device, in gigabytes. Deprecated: use `availableDeviceCapacityInBytes` instead.",
       "type": "integer"
     },
     "storageTotalCapacity": {
-      "description": "The total storage capacity of the device, in bytes.",
+      "description": "The total storage capacity of the device, in gigabytes. Deprecated: use `deviceCapacityInBytes` instead.",
       "type": "integer"
+    },
+    "udid": {
+      "description": "The unique device identifier (UDID) of the device.",
+      "type": "string"
     },
     "wifiMacAddress": {
       "description": "The Wi-Fi MAC address of the device.",

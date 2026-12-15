@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MdmCommandTarget",
+  "description": "A target device for a device management command execution.",
+  "x-apple-developer-api-uri": "https://developer.apple.com/documentation/applebusinessapi/mdmcommandtarget",
+  "x-apple-developer-data-uri": "https://developer.apple.com/tutorials/data/documentation/applebusinessapi/mdmcommandtarget.json",
+  "type": "object",
+  "required": [ "serialNumber" ],
+  "properties": {
+    "serialNumber": {
+      "description": "The serial number of the device. There is a max limit of 100 serial numbers.",
+      "type": "string"
+    }
+  }
+}

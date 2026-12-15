@@ -14,9 +14,9 @@
     "SUBSCRIPTION",
     "DOMAIN",
     "API_USER",
+    "WEBHOOK",
     "ROLE",
     "IDP",
-    "INVITATION",
-    "WEBHOOK"
+    "INVITATION"
   ]
 }

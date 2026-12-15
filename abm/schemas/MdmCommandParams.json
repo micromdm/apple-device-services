@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MdmCommandParams",
+  "description": "Optional parameters for a device management command execution. The applicable parameters depend on the command type.",
+  "x-apple-developer-api-uri": "https://developer.apple.com/documentation/applebusinessapi/mdmcommandparams",
+  "x-apple-developer-data-uri": "https://developer.apple.com/tutorials/data/documentation/applebusinessapi/mdmcommandparams.json",
+  "type": "object",
+  "properties": {
+    "currentPassword": {
+      "description": "The current password, if one is already set. Applies to `SET_RECOVERY_LOCK` and `SET_FIRMWARE_PASSWORD`.",
+      "type": "string"
+    },
+    "disallowProximitySetup": {
+      "description": "Whether to prevent the erased device from using proximity setup. Applies to `ERASE_DEVICE`.",
+      "type": "boolean"
+    },
+    "footnote": {
+      "description": "A footnote to display on the device Lock Screen. Applies to `ENABLE_LOST_MODE`.",
+      "type": "string"
+    },
+    "keyType": {
+      "description": "The type of FileVault key to rotate. Applies to `ROTATE_FILE_VAULT_KEY`.",
+      "type": "string"
+    },
+    "message": {
+      "description": "A message to display on the device Lock Screen. Applies to `DEVICE_LOCK` and `ENABLE_LOST_MODE`. `ENABLE_LOST_MODE` requires `message`, `phoneNumber`, or both.",
+      "type": "string"
+    },
+    "newPassword": {
+      "description": "The new password to set. Applies to `SET_RECOVERY_LOCK` and `SET_FIRMWARE_PASSWORD`.",
+      "type": "string"
+    },
+    "password": {
+      "description": "A password value. Applies to `SET_FIRMWARE_PASSWORD`.",
+      "type": "string"
+    },
+    "phoneNumber": {
+      "description": "A phone number to display on the device Lock Screen. Applies to `DEVICE_LOCK` and `ENABLE_LOST_MODE`.",
+      "type": "string"
+    },
+    "preserveDataPlan": {
+      "description": "Whether to preserve the cellular data plan when erasing the device. Applies to `ERASE_DEVICE`.",
+      "type": "boolean"
+    }
+  }
+}

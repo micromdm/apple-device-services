@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MdmCommandType",
+  "description": "Strings that represent the type of device management command to execute.\n\n- Possible Values\n  \n  - DEVICE_LOCK: Lock a Mac or Apple Vision Pro with an optional message and phone number. Not available for devices with the `BYOD` enrollment type, while a lock is pending, or when the device is already locked.\n  - ERASE_DEVICE: Erase all content and settings on the device. Not available for devices with the `BYOD` enrollment type, or while an erase is pending.\n  - CLEAR_PASSCODE: Remove the passcode from a supervised iPhone or iPad. The device needs to have a passcode and an escrowed unlock token, and can’t be in Lost Mode. Not available for devices with the `BYOD` enrollment type.\n  - SET_RECOVERY_LOCK: Set or change the recovery lock password on a Mac with Apple silicon.\n  - ROTATE_FILE_VAULT_KEY: Rotate the FileVault recovery key on a Mac.\n  - SET_FIRMWARE_PASSWORD: Set or change the firmware password on an Intel-based Mac.\n  - ENABLE_LOST_MODE: Put a supervised iPhone or iPad in Lost Mode. Requires `message`, `phoneNumber`, or both. Not available for devices with the `BYOD` enrollment type.\n  - DISABLE_LOST_MODE: Take an iPhone or iPad out of Lost Mode. Not available for devices with the `BYOD` enrollment type.\n  - PLAY_LOST_MODE_SOUND: Play a sound on an iPhone or iPad that’s in Lost Mode. Not available for devices with the `BYOD` enrollment type.",
+  "x-apple-developer-api-uri": "https://developer.apple.com/documentation/applebusinessapi/mdmcommandtype",
+  "x-apple-developer-data-uri": "https://developer.apple.com/tutorials/data/documentation/applebusinessapi/mdmcommandtype.json",
+  "enum": [
+    "DEVICE_LOCK",
+    "ERASE_DEVICE",
+    "CLEAR_PASSCODE",
+    "SET_RECOVERY_LOCK",
+    "ROTATE_FILE_VAULT_KEY",
+    "SET_FIRMWARE_PASSWORD",
+    "ENABLE_LOST_MODE",
+    "DISABLE_LOST_MODE",
+    "PLAY_LOST_MODE_SOUND"
+  ]
+}

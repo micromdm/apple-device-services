@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MdmCommandStatusSummary",
+  "description": "An aggregate summary of the command execution status across all targeted devices.",
+  "x-apple-developer-api-uri": "https://developer.apple.com/documentation/applebusinessapi/mdmcommandstatussummary",
+  "x-apple-developer-data-uri": "https://developer.apple.com/tutorials/data/documentation/applebusinessapi/mdmcommandstatussummary.json",
+  "type": "object",
+  "required": [ "total", "pending", "acknowledged", "error" ],
+  "properties": {
+    "acknowledged": {
+      "description": "The number of devices that successfully acknowledged the command.",
+      "type": "integer"
+    },
+    "error": {
+      "description": "The number of devices that reported an error.",
+      "type": "integer"
+    },
+    "pending": {
+      "description": "The number of devices that have not yet responded.",
+      "type": "integer"
+    },
+    "total": {
+      "description": "The total number of devices targeted by the command.",
+      "type": "integer"
+    }
+  }
+}

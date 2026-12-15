@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MdmCommandExecution",
+  "description": "The data structure that represents a device management command execution resource.",
+  "x-apple-developer-api-uri": "https://developer.apple.com/documentation/applebusinessapi/mdmcommandexecution",
+  "x-apple-developer-data-uri": "https://developer.apple.com/tutorials/data/documentation/applebusinessapi/mdmcommandexecution.json",
+  "type": "object",
+  "required": [ "id", "type" ],
+  "properties": {
+    "attributes": {
+      "description": "The resource’s attributes.",
+      "$ref": "MdmCommandExecution.Attributes.json"
+    },
+    "id": {
+      "description": "The opaque resource ID that uniquely identifies the command execution.",
+      "type": "string"
+    },
+    "links": {
+      "description": "Navigational links that include the self-link.",
+      "$ref": "ResourceLinks.json"
+    },
+    "type": {
+      "description": "The resource type.",
+      "const": "mdmCommandExecutions"
+    }
+  }
+}

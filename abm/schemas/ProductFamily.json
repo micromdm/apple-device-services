@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ProductFamily",
+  "description": "A string that represents the product family of a device.",
+  "x-apple-developer-api-uri": "https://developer.apple.com/documentation/applebusinessapi/productfamily",
+  "x-apple-developer-data-uri": "https://developer.apple.com/tutorials/data/documentation/applebusinessapi/productfamily.json",
+  "enum": [
+    "PRODUCT_FAMILY_UNKNOWN",
+    "PRODUCT_FAMILY_IPAD",
+    "PRODUCT_FAMILY_IPOD",
+    "PRODUCT_FAMILY_IPHONE",
+    "PRODUCT_FAMILY_APPLE_TV",
+    "PRODUCT_FAMILY_MAC",
+    "PRODUCT_FAMILY_WATCH",
+    "PRODUCT_FAMILY_VISION"
+  ]
+}
