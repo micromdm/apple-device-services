@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "InstalledApp",
+  "description": "An object that represents an app installed on a device.",
+  "x-apple-developer-api-uri": "https://developer.apple.com/documentation/applebusinessapi/installedapp",
+  "x-apple-developer-data-uri": "https://developer.apple.com/tutorials/data/documentation/applebusinessapi/installedapp.json",
+  "type": "object",
+  "required": [ "bundleId" ],
+  "properties": {
+    "appName": {
+      "description": "The name of the app. This value can be null for custom apps and in-house apps.",
+      "type": "string"
+    },
+    "appVersion": {
+      "description": "The version of the app.",
+      "type": "string"
+    },
+    "bundleId": {
+      "description": "The bundle identifier of the app.",
+      "type": "string"
+    },
+    "installState": {
+      "description": "The installation state of the app.",
+      "type": "string"
+    },
+    "updateAvailable": {
+      "description": "A Boolean value indicating whether an update is available for the app.",
+      "type": "boolean"
+    }
+  }
+}

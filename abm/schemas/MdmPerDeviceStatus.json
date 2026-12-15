@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MdmPerDeviceStatus",
+  "description": "The status of a command execution for a specific device.",
+  "x-apple-developer-api-uri": "https://developer.apple.com/documentation/applebusinessapi/mdmperdevicestatus",
+  "x-apple-developer-data-uri": "https://developer.apple.com/tutorials/data/documentation/applebusinessapi/mdmperdevicestatus.json",
+  "type": "object",
+  "required": [ "serialNumber", "status" ],
+  "properties": {
+    "errorChain": {
+      "description": "An array of error chain items reported by the device, if the command failed.",
+      "type": "array",
+      "items": {
+        "$ref": "MdmErrorChainItem.json"
+      }
+    },
+    "respondedAtDateTime": {
+      "description": "The date and time the device responded to the command.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "serialNumber": {
+      "description": "The serial number of the device.",
+      "type": "string"
+    },
+    "status": {
+      "description": "The current status of the command on this device.",
+      "type": "string"
+    }
+  }
+}

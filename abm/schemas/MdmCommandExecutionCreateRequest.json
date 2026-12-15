@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MdmCommandExecutionCreateRequest",
+  "description": "The request body you use to execute a device management command.",
+  "x-apple-developer-api-uri": "https://developer.apple.com/documentation/applebusinessapi/mdmcommandexecutioncreaterequest",
+  "x-apple-developer-data-uri": "https://developer.apple.com/tutorials/data/documentation/applebusinessapi/mdmcommandexecutioncreaterequest.json",
+  "type": "object",
+  "required": [ "data" ],
+  "properties": {
+    "data": {
+      "description": "The resource data.",
+      "$ref": "MdmCommandExecutionCreateRequest.Data.json"
+    }
+  }
+}

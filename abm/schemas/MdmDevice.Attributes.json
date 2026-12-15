@@ -6,12 +6,24 @@
   "x-apple-developer-data-uri": "https://developer.apple.com/tutorials/data/documentation/applebusinessapi/mdmdevice/attributes-data.dictionary.json",
   "type": "object",
   "properties": {
+    "deviceCapacity": {
+      "description": "The storage capacity of the device, as a human-readable string.",
+      "type": "string"
+    },
     "deviceName": {
       "description": "The name of the device.",
       "type": "string"
     },
     "enrolledUserId": {
       "description": "The unique identifier of the user enrolled with the device.",
+      "type": "string"
+    },
+    "installedAppCount": {
+      "description": "The number of apps installed on the device. The response includes this field only when you specify it in `fields[mdmDevices]`.",
+      "type": "integer"
+    },
+    "model": {
+      "description": "The model identifier of the device.",
       "type": "string"
     },
     "productFamily": {

@@ -18,7 +18,7 @@
   "info": {
     "description": "Automate device management activities, view device information, and manage users and user groups in Apple Business.",
     "title": "Apple Business API",
-    "version": "2.8"
+    "version": "2.9"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -3319,13 +3319,211 @@
         "x-apple-developer-data-uri": "https://developer.apple.com/tutorials/data/documentation/applebusinessapi/update-a-configuration.json"
       }
     },
+    "/v1/mdmCommandExecutions": {
+      "post": {
+        "description": "Send a device management command to one or more devices.\n\nSpecify the command type, target devices by serial number, and any command-specific parameters. The response includes the command execution ID and the number of devices that accepted or rejected the command.\n\n> **Note:** The `targets`, `commandType`, and `channel` attributes are required.\n\n> **Important:** While a device is in Lost Mode, it rejects other device management commands with error 12078 until Lost Mode is disabled.",
+        "operationId": "createAMdmcommandexecution",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "MdmCommandExecutionCreateRequest.json"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "MdmCommandExecutionResponse.json"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "ErrorResponse.json"
+                }
+              }
+            },
+            "description": "An error occurred with your request."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "ErrorResponse.json"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "ErrorResponse.json"
+                }
+              }
+            },
+            "description": "Request not authorized."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "ErrorResponse.json"
+                }
+              }
+            },
+            "description": "Request entity error(s)."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "ErrorResponse.json"
+                }
+              }
+            },
+            "description": "Unprocessable request entity error(s)."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "ErrorResponse.json"
+                }
+              }
+            },
+            "description": "**Too Many Requests**"
+          }
+        },
+        "summary": "Execute a Device Management Command",
+        "tags": [
+          "MDM Command Executions"
+        ],
+        "x-apple-developer-api-uri": "https://developer.apple.com/documentation/applebusinessapi/create-a-mdmcommandexecution",
+        "x-apple-developer-data-uri": "https://developer.apple.com/tutorials/data/documentation/applebusinessapi/create-a-mdmcommandexecution.json"
+      }
+    },
+    "/v1/mdmCommandExecutions/{id}": {
+      "get": {
+        "description": "Get the status and results of a device management command execution.\n\nUse this endpoint to poll the status of a previously submitted command execution. The response includes per-device status, an aggregate status summary, and any errors reported by devices.",
+        "operationId": "getMdmcommandexecutionInformation",
+        "parameters": [
+          {
+            "description": "The unique identifier for the command execution.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The fields to return for the resource.",
+            "in": "query",
+            "name": "fields[mdmCommandExecutions]",
+            "schema": {
+              "items": {
+                "enum": [
+                  "commandType",
+                  "channel",
+                  "devicesAccepted",
+                  "devicesRejected",
+                  "error",
+                  "createdDateTime",
+                  "statusSummary",
+                  "perDeviceStatus"
+                ]
+              },
+              "type": "array"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "MdmCommandExecutionResponse.json"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "ErrorResponse.json"
+                }
+              }
+            },
+            "description": "An error occurred with your request."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "ErrorResponse.json"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "ErrorResponse.json"
+                }
+              }
+            },
+            "description": "Request not authorized."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "ErrorResponse.json"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "ErrorResponse.json"
+                }
+              }
+            },
+            "description": "**Too Many Requests**"
+          }
+        },
+        "summary": "Get Device Management Command Execution Status",
+        "tags": [
+          "MDM Command Executions"
+        ],
+        "x-apple-developer-api-uri": "https://developer.apple.com/documentation/applebusinessapi/get-mdmcommandexecution-information",
+        "x-apple-developer-data-uri": "https://developer.apple.com/tutorials/data/documentation/applebusinessapi/get-mdmcommandexecution-information.json"
+      }
+    },
     "/v1/mdmDevices": {
       "get": {
         "description": "Get a list of devices enrolled in Apple Device Management service.",
         "operationId": "getAppleMdmEnrolledDevices",
         "parameters": [
           {
-            "description": "The fields to return for included related types.",
+            "description": "The fields to return for included related types. The response includes `installedAppCount` only when you specify it in this list.",
             "in": "query",
             "name": "fields[mdmDevices]",
             "schema": {
@@ -3335,7 +3533,10 @@
                   "deviceName",
                   "productFamily",
                   "enrolledUserId",
-                  "details"
+                  "details",
+                  "model",
+                  "deviceCapacity",
+                  "installedAppCount"
                 ]
               },
               "type": "array"
@@ -3348,6 +3549,495 @@
             "schema": {
               "maximum": 1000,
               "type": "integer"
+            }
+          },
+          {
+            "description": "A pagination cursor to retrieve the next page of results.",
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by the serial number of the device.",
+            "in": "query",
+            "name": "filter[serialNumber]",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter by the name of the device.",
+            "in": "query",
+            "name": "filter[deviceName]",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter by the product family of the device.",
+            "in": "query",
+            "name": "filter[productFamily]",
+            "schema": {
+              "items": {
+                "enum": [
+                  "PRODUCT_FAMILY_UNKNOWN",
+                  "PRODUCT_FAMILY_IPAD",
+                  "PRODUCT_FAMILY_IPOD",
+                  "PRODUCT_FAMILY_IPHONE",
+                  "PRODUCT_FAMILY_APPLE_TV",
+                  "PRODUCT_FAMILY_MAC",
+                  "PRODUCT_FAMILY_WATCH",
+                  "PRODUCT_FAMILY_VISION"
+                ]
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter by the marketing model name of the device.",
+            "in": "query",
+            "name": "filter[modelName]",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter by the model identifier of the device.",
+            "in": "query",
+            "name": "filter[model]",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter by the operating system version of the device.",
+            "in": "query",
+            "name": "filter[osVersion]",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter for devices with an OS version greater than the specified value.",
+            "in": "query",
+            "name": "filter[osVersion][GT]",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter for devices with an OS version greater than or equal to the specified value.",
+            "in": "query",
+            "name": "filter[osVersion][GTE]",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter for devices with an OS version less than the specified value.",
+            "in": "query",
+            "name": "filter[osVersion][LT]",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter for devices with an OS version less than or equal to the specified value.",
+            "in": "query",
+            "name": "filter[osVersion][LTE]",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by whether the OS version is a release version.",
+            "in": "query",
+            "name": "filter[osVersionIsRelease]",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter by the platform of the device. For possible values, see [Platform](https://developer.apple.com/documentation/applebusinessapi/platform).",
+            "in": "query",
+            "name": "filter[platform]",
+            "schema": {
+              "items": {
+                "enum": [
+                  "PLATFORM_MACOS",
+                  "PLATFORM_IOS",
+                  "PLATFORM_TVOS",
+                  "PLATFORM_VISIONOS"
+                ]
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter by the storage capacity of the device.",
+            "in": "query",
+            "name": "filter[deviceCapacity]",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter by the enrollment type of the device. Possible values are `ORGO`, `UAORGO`, and `BYOD`. Values are case-sensitive.",
+            "in": "query",
+            "name": "filter[enrollmentType]",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter by the unique device identifier (UDID) of the device.",
+            "in": "query",
+            "name": "filter[udid]",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter by the build version of the device’s operating system.",
+            "in": "query",
+            "name": "filter[buildVersion]",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter by whether the device is supervised.",
+            "in": "query",
+            "name": "filter[isSupervised]",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter by whether the device uses Apple silicon.",
+            "in": "query",
+            "name": "filter[isAppleSilicon]",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter by whether the device is in multi-user mode.",
+            "in": "query",
+            "name": "filter[isMultiUser]",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter by whether System Integrity Protection is enabled on the device.",
+            "in": "query",
+            "name": "filter[isSystemIntegrityProtectionEnabled]",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter by whether the firewall is enabled on the device.",
+            "in": "query",
+            "name": "filter[isFirewallEnabled]",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter by whether FileVault is enabled on the device.",
+            "in": "query",
+            "name": "filter[isFileVaultEnabled]",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter by the date and time the device last checked in.",
+            "in": "query",
+            "name": "filter[lastCheckIn]",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter for devices with a last check-in time after the specified value.",
+            "in": "query",
+            "name": "filter[lastCheckIn][GT]",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter for devices with a last check-in time at or after the specified value.",
+            "in": "query",
+            "name": "filter[lastCheckIn][GTE]",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter for devices with a last check-in time before the specified value.",
+            "in": "query",
+            "name": "filter[lastCheckIn][LT]",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter for devices with a last check-in time at or before the specified value.",
+            "in": "query",
+            "name": "filter[lastCheckIn][LTE]",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by the date and time of the device’s last enrollment.",
+            "in": "query",
+            "name": "filter[lastEnrollment]",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter for devices with a last enrollment time after the specified value.",
+            "in": "query",
+            "name": "filter[lastEnrollment][GT]",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter for devices with a last enrollment time at or after the specified value.",
+            "in": "query",
+            "name": "filter[lastEnrollment][GTE]",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter for devices with a last enrollment time before the specified value.",
+            "in": "query",
+            "name": "filter[lastEnrollment][LT]",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter for devices with a last enrollment time at or before the specified value.",
+            "in": "query",
+            "name": "filter[lastEnrollment][LTE]",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by available device storage capacity in bytes.",
+            "in": "query",
+            "name": "filter[availableDeviceCapacityInBytes]",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter for devices with available capacity greater than the specified value.",
+            "in": "query",
+            "name": "filter[availableDeviceCapacityInBytes][GT]",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter for devices with available capacity greater than or equal to the specified value.",
+            "in": "query",
+            "name": "filter[availableDeviceCapacityInBytes][GTE]",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter for devices with available capacity less than the specified value.",
+            "in": "query",
+            "name": "filter[availableDeviceCapacityInBytes][LT]",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter for devices with available capacity less than or equal to the specified value.",
+            "in": "query",
+            "name": "filter[availableDeviceCapacityInBytes][LTE]",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by total device storage capacity in bytes.",
+            "in": "query",
+            "name": "filter[deviceCapacityInBytes]",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter for devices with total capacity greater than the specified value.",
+            "in": "query",
+            "name": "filter[deviceCapacityInBytes][GT]",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter for devices with total capacity greater than or equal to the specified value.",
+            "in": "query",
+            "name": "filter[deviceCapacityInBytes][GTE]",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter for devices with total capacity less than the specified value.",
+            "in": "query",
+            "name": "filter[deviceCapacityInBytes][LT]",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter for devices with total capacity less than or equal to the specified value.",
+            "in": "query",
+            "name": "filter[deviceCapacityInBytes][LTE]",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by the bundle identifier of an installed app.",
+            "in": "query",
+            "name": "filter[bundleId]",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter by the name of an installed app.",
+            "in": "query",
+            "name": "filter[appName]",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter by the version of an installed app.",
+            "in": "query",
+            "name": "filter[appVersion]",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter for devices with an app version greater than the specified value.",
+            "in": "query",
+            "name": "filter[appVersion][GT]",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter for devices with an app version greater than or equal to the specified value.",
+            "in": "query",
+            "name": "filter[appVersion][GTE]",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter for devices with an app version less than the specified value.",
+            "in": "query",
+            "name": "filter[appVersion][LT]",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter for devices with an app version less than or equal to the specified value.",
+            "in": "query",
+            "name": "filter[appVersion][LTE]",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -3426,7 +4116,7 @@
             }
           },
           {
-            "description": "The fields to return for included related types.",
+            "description": "The fields to return for included related types. The response includes `installedApps` only when you specify it in this list.",
             "in": "query",
             "name": "fields[mdmDeviceDetails]",
             "schema": {
@@ -3449,7 +4139,19 @@
                   "storageTotalCapacity",
                   "deviceLockStatus",
                   "deviceEraseStatus",
-                  "lostModeStatus"
+                  "lostModeStatus",
+                  "udid",
+                  "buildVersion",
+                  "isSupervised",
+                  "isAppleSilicon",
+                  "isMultiUser",
+                  "isSystemIntegrityProtectionEnabled",
+                  "isUserApprovedMdm",
+                  "isDeclarativeManagementEnabled",
+                  "lastEnrollment",
+                  "deviceCapacityInBytes",
+                  "availableDeviceCapacityInBytes",
+                  "installedApps"
                 ]
               },
               "type": "array"
@@ -6971,6 +7673,9 @@
     },
     {
       "name": "Configurations"
+    },
+    {
+      "name": "MDM Command Executions"
     },
     {
       "name": "Webhooks"
