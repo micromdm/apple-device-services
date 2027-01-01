@@ -42,7 +42,7 @@ jobs:
       # fix the patch by hand.
       - run: make lint JSONSCHEMA=/tmp/jsonschema
 
-      - uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676  # v7
+      - uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77  # v8.1.5
         with:
           branch: automation/weekly-schema-refresh
           commit-message: "chore: scheduled schema refresh from Apple developer docs"
